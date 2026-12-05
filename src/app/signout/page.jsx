@@ -10,6 +10,7 @@ export default function SignOutPage() {
     //values to be preserved
     const ghinNumber = get('ghinNumber') ? get('ghinNumber') : '';
     const lastName = get('lastName') ? get('lastName') : '';
+    const password = get('password') ? get('password') : '';
     const course = get('course') ? get('course') : '';
     const group = get('group') ? get('group') : '';
     const teesSelected = get('teesSelected') ? get('teesSelected') : '';
@@ -17,6 +18,7 @@ export default function SignOutPage() {
     sclear();
     set('ghinNumber', ghinNumber);
     set('lastName', lastName);
+    set('password', password);
     set('course', course);
     set('group', group);
     set('teesSelected', teesSelected);

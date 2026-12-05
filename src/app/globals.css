@@ -262,6 +262,18 @@ h2 {
   width: fit-content;
 }
 
+#sign-in .sign-in_fields {
+  align-items: center;
+  display: grid;
+  gap: 1em 0;
+  grid-template-columns: max-content auto;
+  justify-items: end;
+}
+
+#sign-in .sign-in_fields label {
+  display: contents;
+}
+
 #sign-in input,
 #save-lineup input {
   text-align: center;

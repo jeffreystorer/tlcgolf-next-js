@@ -8,12 +8,10 @@ import {
   SHEET_ID,
   KEY,
   BATCH_KEY,
-  WEDNESDAY_URL,
 } from '@/components/fetchdata/apis/constants';
 import {
   getPlayersAndGroups,
   processCourseDataFromGHIN,
-  getWednesdaySchedules,
   getCaptains,
   getCourseData,
   getDefaultTeesSelected,
@@ -46,9 +44,8 @@ async function fetchBatchData(ghinNumber) {
 
   return res.json();
 }
-async function fetchToken() {
-  const GHIN_PASSWORD = process.env.NEXT_GHIN_PASSWORD;
-  const res = await GolferApi.login(GHIN_PASSWORD, '585871');
+async function fetchToken(password, ghinNumber) {
+  const res = await GolferApi.login(password, ghinNumber);
   if (!res.status === 200) {
     // This will activate the closest `error.js` Error Boundary
     throw new Error('Failed to fetch token');
@@ -56,15 +53,7 @@ async function fetchToken() {
 
   return res.data.golfer_user.golfer_user_token;
 }
-async function fetchWednesdayData() {
-  const res = await fetch(WEDNESDAY_URL, { cache: 'no-store' });
-  if (!res.ok) {
-    // This will activate the closest `error.js` Error Boundary
-    throw new Error('Failed to fetch wednesdayData');
-  }
 
-  return res.json();
-}
 async function fetchCourseData(course_id, token) {
   const res = await CourseApi.getCourseData(course_id, token);
   if (!res.status === 200) {
@@ -96,12 +85,13 @@ async function fetchCanadianData(cardNo) {
 
 export default async function Page({ searchParams }) {
     const ghinNumber = searchParams.ghinNumber;
+    const password = searchParams.password;
     const dataMode = searchParams.dataMode;  
     const tableData = fetchTable(ghinNumber);
     const table = await tableData;
     let token;
     if (dataMode === "ghin"){
-      const tokenData = fetchToken();
+      const tokenData = fetchToken(password, ghinNumber);
       token = await tokenData;
     };
     const [groups, rawAllPlayersInTable] = getPlayersAndGroups(table.values);

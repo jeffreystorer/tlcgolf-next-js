@@ -10,6 +10,7 @@ export default function SignIn({ captains }) {
   const router = useRouter();
   const ghinNumber = get('ghinNumber') ? get('ghinNumber') : '';
   const lastName = get('lastName') ? get('lastName') : '';
+  const password = get('password') ? get('password') : '';
   const course = get('course') ? get('course') : '';
   const group = get('group') ? get('group') : '';
   const teesSelected = get('teesSelected') ? get('teesSelected') : '';
@@ -17,6 +18,7 @@ export default function SignIn({ captains }) {
   sclear();
   set('ghinNumber', ghinNumber);
   set('lastName', lastName);
+  set('password', password);
   set('course', course);
   set('group', group);
   if (Object.keys(teesSelected).length === 6) set('teesSelected', teesSelected);
@@ -36,8 +38,9 @@ export default function SignIn({ captains }) {
     if (captain !== undefined) {
       set('ghinNumber', captain.ghinNumber);
       set('lastName', captain.lastName);
+      set('password', formJson.password);
       set('dataMode', dataMode);
-      const path = `/fetchdata?ghinNumber=${captain.ghinNumber}&dataMode=${dataMode}`;
+      const path = `/fetchdata?ghinNumber=${captain.ghinNumber}&password=${formJson.password}&dataMode=${dataMode}`;
       router.push(path);
     } else {
       set('lastName', 'Invalid Last Name');
@@ -52,15 +55,26 @@ export default function SignIn({ captains }) {
       <main>
         <form id='sign-in' onSubmit={handleSubmit}>
           <fieldset>
-            <label>
-              Last Name:
-              <input
-                type='text'
-                name='lastName'
-                defaultValue={lastName}
-                required
-              />
-            </label>
+            <div className='sign-in_fields'>
+              <label>
+                Last Name:
+                <input
+                  type='text'
+                  name='lastName'
+                  defaultValue={lastName}
+                  required
+                />
+              </label>
+              <label>
+                GHIN Password:
+                <input
+                  type='text'
+                  name='password'
+                  defaultValue={password}
+                  required
+                />
+              </label>
+            </div>
             <button className={'not-stacked'} type='submit'>
               Sign In
             </button>

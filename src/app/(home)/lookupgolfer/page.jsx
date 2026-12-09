@@ -1,8 +1,6 @@
 //TODO Add loading and error components?
 import { LookupDataTable } from '@/components/lookup';
 import { GolferApi, LookupGolferApi } from '@/components/fetchdata/apis';
-import Lookup from '../../../components/lookup/LookupPage';
-import { captainGhinNumber } from '@/store';
 
 
 async function fetchToken(password, ghinNumber) {

@@ -4,13 +4,15 @@ import { get, set } from '@/components/common/utils';
 
 export default function LookupDataTable({ last_name, first_name, golfers }) {
   const router = useRouter();
+  let ghinNumber = get('ghinNumber');
+  let password = get('password');
   let searchedName = last_name;
   if (first_name) searchedName = searchedName + ', ' + first_name;
 
   function onClick(e) {
     let golfer_id = e.target.innerText;
     navigator.clipboard.writeText(golfer_id);
-    router.push(`/scores?golfer_id=${golfer_id}`);
+    router.push(`/scores?password=${encodeURIComponent(password)}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`);
   }
 
   return (
@@ -37,7 +39,7 @@ export default function LookupDataTable({ last_name, first_name, golfers }) {
                 : -1;
             })
             .map((golfer, index) => {
-              const path = `/scores?golfer_id=${golfer.ghin}`;
+              const path = `/scores?password=${encodeURIComponent(password)}&ghinNumber=${ghinNumber}&golfer_id=${golfer.ghin}`;
               return (
                 <tr key={index}>
                   <th scope='row'>{golfer.first_name}</th>

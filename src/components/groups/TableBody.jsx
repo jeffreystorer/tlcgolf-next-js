@@ -18,7 +18,7 @@ const TableBody = () => {
 
   function onClick(e) {
     let golfer_id = e.target.id;
-    router.push(`/scores?password=${password}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`);
+    router.push(`/scores?password=${encodeURIComponent(password)}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`);
   }
 
   function generateRows() {

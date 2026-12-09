@@ -34,7 +34,7 @@ export default function IndividualPage() {
   const [index, gender, golfer] = getIndividualGHIN(foundGolfer, roster);
   // eslint-disable-next-line
   const [teeLabels, teeValues, ratings, slopes, pars] = courseData;
-  const path = `/scores?password=${password}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`;
+  const path = `/scores?password=${encodeURIComponent(password)}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`;
 
   let allTeesSelected = returnAllTeesSelected(teesSelected);
 

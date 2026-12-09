@@ -37,10 +37,10 @@ export default function SignIn({ captains }) {
     const captain = getCaptainObject(formJson.lastName);
     if (captain !== undefined) {
       set('ghinNumber', captain.ghinNumber);
-      set('lastName', captain.lastName);
+      set('lastName', formJson.lastName);
       set('password', formJson.password);
       set('dataMode', dataMode);
-      const path = `/fetchdata?ghinNumber=${captain.ghinNumber}&password=${formJson.password}&dataMode=${dataMode}`;
+      const path = `/fetchdata?ghinNumber=${captain.ghinNumber}&password=${encodeURIComponent(formJson.password)}&dataMode=${dataMode}`;
       router.push(path);
     } else {
       set('lastName', 'Invalid Last Name');

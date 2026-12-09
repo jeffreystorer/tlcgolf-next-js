@@ -6,7 +6,9 @@ import { useReturnBodyRows } from '@/components/groups/hooks';
 import * as state from '@/store';
 
 const TableBody = () => {
-  const dataMode = get('dataMode')
+  const dataMode = get('dataMode');
+  const password = get('password');
+  const ghinNumber = get('ghinNumber');
   const router = useRouter();
   const returnBodyRows = useReturnBodyRows();
 
@@ -16,7 +18,7 @@ const TableBody = () => {
 
   function onClick(e) {
     let golfer_id = e.target.id;
-    router.push(`/scores?golfer_id=${golfer_id}`);
+    router.push(`/scores?password=${password}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`);
   }
 
   function generateRows() {

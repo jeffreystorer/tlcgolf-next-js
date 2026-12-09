@@ -29,13 +29,11 @@ export default function useUpdateTeamTables() {
       let aTeamName = 'team' + i;
       try {
         let aPlayerCount = newTeamTables[aTeamName].length;
-        console.log('😊😊 aPlayerCount', aPlayerCount);
         for (let j = 0; j < aPlayerCount; j++) {
           let aTeamMemberId = newTeamTables[aTeamName][j].id;
           let aPlayerObj = playersInGroup.find(
             (obj) => obj.id === aTeamMemberId
           );
-          console.log('😊😊 aPlayerObj', aPlayerObj);
           newTeamTables[aTeamName][j].playerName = aPlayerObj.playerName;
           newTeamTables[aTeamName][j].strHcpIndex = aPlayerObj.strHcpIndex;
           newTeamTables[aTeamName][j].teeChoice = aPlayerObj.teeChoice;

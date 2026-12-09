@@ -1,10 +1,7 @@
 'use client';
-import { useRouter } from 'next/navigation';
-import { Header } from '@/components/common';
 import { sget } from '@/components/common/utils';
 
 export default function ScoresPage({ golfer_id, scores }) {
-  const router = useRouter();
   const isLoggedIn = sget('isLoggedIn');
   const scoresData = scores.Scores;
 

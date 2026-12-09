@@ -71,9 +71,6 @@ export default function LineupPage() {
       return (
         <div id='lineup'>
           <div>
-            {realGhinNumber === '585871' && (
-              <CaptainsDropdown snapshots={snapshots} />
-            )}
             {snapshots.length > 0 && <SavedLineupsBox snapshots={snapshots} />}
             <LineupBeingEditedBox snapshots={snapshots} />
           </div>

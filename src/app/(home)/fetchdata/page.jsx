@@ -45,13 +45,25 @@ async function fetchBatchData(ghinNumber) {
   return res.json();
 }
 async function fetchToken(password, ghinNumber) {
-  const res = await GolferApi.login(password, ghinNumber);
-  if (!res.status === 200) {
-    // This will activate the closest `error.js` Error Boundary
+  console.log('fetchToken called with password:', password, 'and ghinNumber:', ghinNumber);
+  try {
+    const res = await GolferApi.login(password, ghinNumber);
+    return res.data.golfer_user.golfer_user_token;
+  } catch (error) {
+    // axios throws on any non-2xx status; log what GHIN said about the 400
+    console.error(
+      'GHIN login failed:',
+      error.response?.status,
+      JSON.stringify(error.response?.data),
+      '| password received:',
+      typeof password,
+      'length',
+      password?.length,
+      '| ghinNumber:',
+      JSON.stringify(ghinNumber),
+    );
     throw new Error('Failed to fetch token');
   }
-
-  return res.data.golfer_user.golfer_user_token;
 }
 
 async function fetchCourseData(course_id, token) {
@@ -93,6 +105,7 @@ export default async function Page({ searchParams }) {
     if (dataMode === "ghin"){
       const tokenData = fetchToken(password, ghinNumber);
       token = await tokenData;
+      console.log(token);
     };
     const [groups, rawAllPlayersInTable] = getPlayersAndGroups(table.values);
 
@@ -161,11 +174,6 @@ export default async function Page({ searchParams }) {
     foundGolfer = foundGolferData.golfers[0];
   //const wednesdayScheduleValues = wednesday.values;
   const [hasSchedule, schedules] = getSchedules(ghinNumber, allSchedules);
-  /* 
-  let wednesdaySchedules = [];
-  if (ghinNumber === '585871')
-    wednesdaySchedules = getWednesdaySchedules(wednesdayScheduleValues); 
-  */
   function getCaptainObject(ghinNumbers) {
     return captains.find((captain) => captain.ghinNumber === ghinNumber);
   }

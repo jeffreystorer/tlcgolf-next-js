@@ -32,9 +32,6 @@ export default function SubMenu() {
           <ul>
             <ActiveLink href='/individual' name='Individual' />
             <ActiveLink href='/groups' name='Groups' />
-            {/* {ghinNumber === '585871' && (
-              <ActiveLink href='/saturday' name='Saturday' />
-            )} */}
             {dataMode === 'ghin' && (<ActiveLink href='/lookup' name='Lookup GHIN Information' />
             )}
             <div className='divider'></div>

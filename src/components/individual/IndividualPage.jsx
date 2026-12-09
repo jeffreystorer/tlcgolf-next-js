@@ -19,7 +19,9 @@ export default function IndividualPage() {
   const foundGolfer = useRecoilValue(state.foundGolfer);
   const roster = get('roster');
   const teesSelected = useRecoilValue(state.teesSelected);
+  const password = get('password');
   const golfer_id = get('ghinNumber');
+  const ghinNumber = get('ghinNumber');
 
   const isLoggedIn = sget('isLoggedIn');
   if (!isLoggedIn) {
@@ -32,7 +34,7 @@ export default function IndividualPage() {
   const [index, gender, golfer] = getIndividualGHIN(foundGolfer, roster);
   // eslint-disable-next-line
   const [teeLabels, teeValues, ratings, slopes, pars] = courseData;
-  const path = `/scores?golfer_id=${golfer_id}`;
+  const path = `/scores?password=${password}&ghinNumber=${ghinNumber}&golfer_id=${golfer_id}`;
 
   let allTeesSelected = returnAllTeesSelected(teesSelected);
 

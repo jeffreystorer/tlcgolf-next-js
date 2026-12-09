@@ -3,10 +3,10 @@ import { defaultPagination } from '@/components/fetchdata/apis/ghin/variables/pa
 import { SOURCE } from '@/components/fetchdata/apis';
 import { encryptWithPublicKey } from '@/components/fetchdata/apis/ghin/utils/encoder';
 
-export const golferCredentials = () => {
+export const golferCredentials = (ghinNumber, lastName) => {
   return {
-    golfer_id: '585871',
-    last_name: 'Storer',
+    golfer_id: ghinNumber,
+    last_name: lastName,
   };
 };
 

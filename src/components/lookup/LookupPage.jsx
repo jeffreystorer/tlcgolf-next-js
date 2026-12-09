@@ -1,13 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { sget } from '@/components/common/utils';
+import { get, sget } from '@/components/common/utils';
 import { LookupEntryForm, LookupGolfer } from '@/components/lookup';
 import { states } from '@/components/lookup/optionitems';
 
 export default function Lookup() {
   const router = useRouter();
   const isLoggedIn = sget('isLoggedIn');
+  const ghinNumber = get('ghinNumber');
+  const password = get('password');
 
   useEffect(() => {
     if (!isLoggedIn) {
@@ -24,7 +26,7 @@ export default function Lookup() {
     const first_name = formJson.first_name;
     const state = formJson.state;
     router.push(
-      `/lookupgolfer?last_name=${last_name}&first_name=${first_name}&state=${state}`
+      `/lookupgolfer?ghinNumber=${ghinNumber}&password=${encodeURIComponent(password)}&last_name=${last_name}&first_name=${first_name}&state=${state}`
     );
   }
 

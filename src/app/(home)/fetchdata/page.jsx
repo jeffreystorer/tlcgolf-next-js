@@ -15,7 +15,6 @@ import {
   getCaptains,
   getCourseData,
   getDefaultTeesSelected,
-  getSchedules,
   addGHINDataToPlayers,
   getCanadianData,
 } from '@/components/fetchdata/apis/utils';
@@ -34,7 +33,7 @@ async function fetchBatchData(ghinNumber) {
   const BATCH_URL =
     BASE_URL +
     SHEET_ID +
-    '/values:batchGet?ranges=Captains&ranges=Schedules&ranges=Bets&ranges=GHIN_Numbers&ranges=Course_Data_From_GHIN' +
+    '/values:batchGet?ranges=Captains&ranges=Bets&ranges=GHIN_Numbers&ranges=Course_Data_From_GHIN' +
     BATCH_KEY;
   const res = await fetch(BATCH_URL, { cache: 'no-store' });
   if (!res.ok) {
@@ -105,7 +104,6 @@ export default async function Page({ searchParams }) {
     if (dataMode === "ghin"){
       const tokenData = fetchToken(password, ghinNumber);
       token = await tokenData;
-      console.log(token);
     };
     const [groups, rawAllPlayersInTable] = getPlayersAndGroups(table.values);
 
@@ -146,7 +144,6 @@ export default async function Page({ searchParams }) {
   const canadianData = getCanadianData(rawCanadianData);
 
   const batchData = fetchBatchData(ghinNumber);
-  //const wednesdayData = fetchWednesdayData();
   const batch = await batchData;
 
   let coursesDatas = [];
@@ -165,15 +162,12 @@ export default async function Page({ searchParams }) {
   };
 
   const captains = getCaptains(batch.valueRanges[0].values);
-  const allSchedules = batch.valueRanges[1].values;
-  const bets = batch.valueRanges[2].values;
-  const roster = batch.valueRanges[3].values;
-  const courseDataFromGHIN = batch.valueRanges[4].values;
+  const bets = batch.valueRanges[1].values;
+  const roster = batch.valueRanges[2].values;
+  const courseDataFromGHIN = batch.valueRanges[3].values;
   let foundGolfer;
   if (dataMode === 'ghin' )
     foundGolfer = foundGolferData.golfers[0];
-  //const wednesdayScheduleValues = wednesday.values;
-  const [hasSchedule, schedules] = getSchedules(ghinNumber, allSchedules);
   function getCaptainObject(ghinNumbers) {
     return captains.find((captain) => captain.ghinNumber === ghinNumber);
   }
@@ -203,10 +197,7 @@ export default async function Page({ searchParams }) {
     dataMode: dataMode,
     captains: captains,
     bets: bets,
-    hasSchedule: hasSchedule,
-    schedules: schedules,
     foundGolfer: foundGolfer,
-    //wednesdaySchedules: wednesdaySchedules,
     defaultTeesSelected: defaultTeesSelected,
     groups: groups,
     allPlayersInTable: allPlayersInTable,

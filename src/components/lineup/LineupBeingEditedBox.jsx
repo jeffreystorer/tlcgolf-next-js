@@ -10,7 +10,6 @@ import {
   AddDeletePlayersButton,
   ChangeTeesButton,
   ClearPlayersFromTeamsButton,
-  //WednesdayButton,
 } from '@/components/lineup/buttons';
 import { LineupDropdowns } from '@/components/lineup/dropdowns';
 import { get } from '@/components/common/utils';

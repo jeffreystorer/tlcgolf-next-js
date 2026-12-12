@@ -10,10 +10,7 @@ export default function useSetAllRecoilState() {
   const setTeesSelected = useSetRecoilState(state.teesSelected);
   const setCaptains = useSetRecoilState(state.captains);
   const setBets = useSetRecoilState(state.bets);
-  const setHasSchedule = useSetRecoilState(state.hasSchedule);
-  const setSchedules = useSetRecoilState(state.schedules);
   const setFoundGolfer = useSetRecoilState(state.foundGolfer);
-  //const setWednesdaySchedules = useSetRecoilState(state.wednesdaySchedules);
   const setGroups = useSetRecoilState(state.groups);
   const setAllPlayersInTable = useSetRecoilState(state.allPlayersInTable);
   const setCourseData = useSetRecoilState(state.courseData);
@@ -23,10 +20,7 @@ export default function useSetAllRecoilState() {
   const teesSelected = get('teesSelected') ? get('teesSelected') : '';
   const captains = get('captains');
   const bets = get('bets');
-  const hasSchedule = get('hasSchedule');
-  const schedules = get('schedules');
   const foundGolfer = get('foundGolfer');
-  //const wednesdaySchedules = get('wednesdaySchedules');
   const groups = get('groups');
   const allPlayersInTable = get('allPlayersInTable');
   const courseData = get('courseData');
@@ -37,10 +31,7 @@ export default function useSetAllRecoilState() {
     setTeesSelected(teesSelected);
     setCaptains(captains);
     setBets(bets);
-    setHasSchedule(hasSchedule);
-    setSchedules(schedules);
     setFoundGolfer(foundGolfer);
-    //setWednesdaySchedules(wednesdaySchedules);
     setGroups(groups);
     setAllPlayersInTable(allPlayersInTable);
     setCourseData(courseData);
@@ -55,14 +46,8 @@ export default function useSetAllRecoilState() {
     captains,
     setBets,
     bets,
-    setHasSchedule,
-    hasSchedule,
-    setSchedules,
-    schedules,
     setFoundGolfer,
     foundGolfer,
-    //setWednesdaySchedules,
-    //wednesdaySchedules,
     setGroups,
     groups,
     setAllPlayersInTable,

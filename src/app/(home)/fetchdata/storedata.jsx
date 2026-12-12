@@ -13,8 +13,6 @@ export function StoreData({ data }) {
     dataMode: dataMode,
     captains: captains,
     bets: bets,
-    hasSchedule: hasSchedule,
-    schedules: schedules,
     foundGolfer: foundGolfer,
     defaultTeesSelected: defaultTeesSelected,
     groups: groups,

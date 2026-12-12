@@ -1,15 +1,12 @@
 'use client';
 import { useRecoilValue } from 'recoil';
 import { usePathname } from 'next/navigation';
-import { clear, get, set } from '@/components/common/utils';
+import { get } from '@/components/common/utils';
 import * as state from '@/store';
 
 export default function SubMenu() {
   const pathname = usePathname();
   const dataMode = get('dataMode');
-  const ghinNumber = get('ghinNumber');
-  const hasSchedule = useRecoilValue(state.hasSchedule);
-  const schedules = useRecoilValue(state.schedules);
 
   function ActiveLink({ href, name }) {
     const isActive = pathname.startsWith(href);
@@ -35,26 +32,11 @@ export default function SubMenu() {
             {dataMode === 'ghin' && (<ActiveLink href='/lookup' name='Lookup GHIN Information' />
             )}
             <div className='divider'></div>
-            {hasSchedule && (
-              <>
-                {schedules.map((schedule) => {
-                  return (
-                    <li key={schedule.name}>
-                      <a href={schedule.url}>{schedule.name} Schedule</a>
-                    </li>
-                  );
-                })}
-                <div className='divider'></div>
-              </>
-            )}
             <li>
               <a href='/edittable'>Edit Table</a>
             </li>
             <li>
               <a href='/editbets'>Edit Bets</a>
-            </li>
-            <li>
-              <a href='/editschedules'>Add or Delete a Schedule</a>
             </li>
             <div className='divider'></div>
             <ActiveLink href='/tutorials' name='Tutorials' />

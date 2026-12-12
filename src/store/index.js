@@ -45,16 +45,6 @@ export const bets = atom({
   default: [localStorageEffect("bets")],
 });
 
-export const hasSchedule = atom({
-  key: "hasSchedule",
-  default: [localStorageEffect("hasSchedule")],
-});
-
-export const schedules = atom({
-  key: "schedules",
-  default: [localStorageEffect("schedules")],
-});
-
 export const foundGolfer = atom({
   key: "foundGolfer",
   default: [localStorageEffect("foundGolfer")],
